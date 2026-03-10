@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3>User Management (Admin)</h3>
+        <span class="badge bg-dark">Database: SQLite</span>
+    </div>
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Login Count</th>
+                <th class="text-end">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td><strong>{{ user.username }}</strong></td>
+                <td><span class="badge bg-info text-dark">{{ user.role }}</span></td>
+                <td>{{ user.login_count }}</td>
+                <td class="text-end">
+                    {% if user.role != 'admin' %}
+                    <a href="{{ url_for('admin.delete_trader', user_id=user.id) }}" 
+                       class="btn btn-outline-danger btn-sm"
+                       onclick="return confirm('Delete this user?')">Delete</a>
+                    {% else %}
+                    <span class="text-muted small">Primary Admin</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

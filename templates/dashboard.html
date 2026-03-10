@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow-sm p-4 mb-4">
+            <h4 class="mb-3">Place an Order</h4>
+            <form action="{{ url_for('trader.buy') }}" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Stock Symbol</label>
+                    <input type="text" name="symbol" class="form-control" placeholder="e.g., AAPL" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Quantity</label>
+                    <input type="number" name="qty" class="form-control" min="1" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Buy Shares</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm p-4">
+            <h4 class="mb-3">Your Portfolio History</h4>
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Quantity</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for trade in trades %}
+                    <tr>
+                        <td><strong>{{ trade.symbol }}</strong></td>
+                        <td>{{ trade.quantity }}</td>
+                        <td><span class="badge bg-success">{{ trade.type }}</span></td>
+                        <td class="text-muted">Completed</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">No trades found. Buy some stock to start!</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
